@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaybullayev Diyorjon &amp; Nosirova Marjona — To'y</title>
+  <meta name="description" content="To'yimizga tashrif buyurishingizni so'raymiz · 23-dekabr, Chorshanba" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-frame">
+      <!-- Background Music -->
+      <audio
+        id="bg-audio"
+        loop
+        preload="auto"
+        src="assets/audio/wedding-music.m4a"
+      ></audio>
+
+      <!-- Falling Petals Particle Layer -->
+      <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
+
+      <!-- Floating Music Toggle Button -->
+      <button
+        type="button"
+        id="music-btn"
+        class="music-btn"
+        aria-label="Musiqani yoqish"
+      >
+        <!-- Muted icon -->
+        <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="22" y1="9" x2="16" y2="15"></line>
+          <line x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+        <!-- Playing icon -->
+        <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <!-- Initial Double-Door Splash Overlay -->
+      <div class="door-overlay" id="door-overlay">
+        <button type="button" class="door-trigger" id="door-trigger" aria-label="OCHISH UCHUN BOSING">
+          <div class="door-stage">
+            <div class="door-half door-half--left">
+              <img
+                class="door-img"
+                src="https://taklifet.uz/templates/garden/door-1000.webp"
+                alt=""
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="door-half door-half--right">
+              <img
+                class="door-img"
+                src="https://taklifet.uz/templates/garden/door-1000.webp"
+                alt=""
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="door-seam" aria-hidden="true"></div>
+          </div>
+
+          <div class="door-scrim">
+            <p class="door-eyebrow">Bu taklifnoma siz uchun maxsus</p>
+            <div class="door-names">
+              <span>Gaybullayev Diyorjon</span>
+              <span class="door-amp">&amp;</span>
+              <span>Nosirova Marjona</span>
+            </div>
+
+            <svg class="door-divider" width="76" height="22" viewBox="0 0 80 22" fill="none" aria-hidden="true">
+              <line x1="2" y1="11" x2="18" y2="11" stroke="#8f5f58" stroke-width="0.9" stroke-opacity="0.65" />
+              <line x1="62" y1="11" x2="78" y2="11" stroke="#8f5f58" stroke-width="0.9" stroke-opacity="0.65" />
+              <ellipse cx="26" cy="11" rx="4.2" ry="1.9" transform="rotate(-18 26 11)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="31" cy="7.5" rx="3.8" ry="1.7" transform="rotate(-38 31 7.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="31" cy="14.5" rx="3.8" ry="1.7" transform="rotate(38 31 14.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="54" cy="11" rx="4.2" ry="1.9" transform="rotate(18 54 11)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="49" cy="7.5" rx="3.8" ry="1.7" transform="rotate(38 49 7.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="49" cy="14.5" rx="3.8" ry="1.7" transform="rotate(-38 49 14.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="40" cy="11" rx="2.6" ry="6.2" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.16" />
+              <circle cx="40" cy="11" r="1.5" fill="#8f5f58" />
+            </svg>
+
+            <div class="door-cta">
+              <span class="door-pulse" aria-hidden="true">
+                <span class="door-pulse__ring"></span>
+                <span class="door-pulse__dot"></span>
+              </span>
+              <span class="door-cta__label">OCHISH UCHUN BOSING</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Main 7-Section Scroll-Snap Invitation -->
+      <main class="scroll-container" id="scroll-container" data-scroll-container="true" data-reveal-ready="false">
+        <!-- SECTION 1: HERO / WELCOME -->
+        <section class="inv-section inv-section--bg hero-section" data-inv-section="1" data-reveal-instant="true">
+          <div class="hero-art-wrap rv-fade" style="--rv: 0">
+            <img
+              class="hero-art"
+              src="https://taklifet.uz/templates/garden/hero-1000.webp"
+              alt="Bog' paviloni"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div class="hero-copy">
+            <p class="hero-eyebrow rv-rise" style="--rv: 1">ASSALOMU ALAYKUM</p>
+            <h1 class="hero-title rv-blur" style="--rv: 2">Taklifnoma</h1>
+
+            <svg class="hero-divider rv-line" style="--rv: 3" width="80" height="22" viewBox="0 0 80 22" fill="none" aria-hidden="true">
+              <line x1="2" y1="11" x2="18" y2="11" stroke="#8f5f58" stroke-width="0.9" stroke-opacity="0.65" />
+              <line x1="62" y1="11" x2="78" y2="11" stroke="#8f5f58" stroke-width="0.9" stroke-opacity="0.65" />
+              <ellipse cx="26" cy="11" rx="4.2" ry="1.9" transform="rotate(-18 26 11)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="31" cy="7.5" rx="3.8" ry="1.7" transform="rotate(-38 31 7.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="31" cy="14.5" rx="3.8" ry="1.7" transform="rotate(38 31 14.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="54" cy="11" rx="4.2" ry="1.9" transform="rotate(18 54 11)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="49" cy="7.5" rx="3.8" ry="1.7" transform="rotate(38 49 7.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="49" cy="14.5" rx="3.8" ry="1.7" transform="rotate(-38 49 14.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="40" cy="11" rx="2.6" ry="6.2" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.16" />
+              <circle cx="40" cy="11" r="1.5" fill="#8f5f58" />
+            </svg>
+
+            <p class="hero-subtitle rv-rise" style="--rv: 4">
+              To'yimizga tashrif buyurishingizni so'raymiz
+            </p>
+          </div>
+
+          <div class="scroll-cue rv-fade" style="--rv: 5" aria-hidden="true">
+            <span class="scroll-cue__label">TEPAGA &nbsp; SURING</span>
+            <span class="scroll-cue__pill">
+              <span class="scroll-cue__dot"></span>
+            </span>
+          </div>
+        </section>
+
+        <!-- SECTION 2: COUPLE NAMES & QUOTE -->
+        <section class="inv-section inv-section--surface" data-inv-section="2">
+          <div class="section-inner">
+            <img
+              class="garland-img rv-fade"
+              style="--rv: 0"
+              src="https://taklifet.uz/templates/garden/garland.webp"
+              alt=""
+              referrerpolicy="no-referrer"
+            />
+
+            <div class="flanked-eyebrow rv-rise" style="--rv: 1">
+              <span class="flanked-eyebrow__line"></span>
+              <span class="eyebrow">NIKOH TO'YI TANTANASI</span>
+              <span class="flanked-eyebrow__line"></span>
+            </div>
+
+            <h2 class="couple-name couple-name--primary rv-blur" style="--rv: 2">
+              Gaybullayev Diyorjon
+            </h2>
+
+            <svg class="couple-divider rv-line" style="--rv: 3" width="80" height="22" viewBox="0 0 80 22" fill="none" aria-hidden="true">
+              <line x1="2" y1="11" x2="18" y2="11" stroke="#8f5f58" stroke-width="0.9" stroke-opacity="0.65" />
+              <line x1="62" y1="11" x2="78" y2="11" stroke="#8f5f58" stroke-width="0.9" stroke-opacity="0.65" />
+              <ellipse cx="26" cy="11" rx="4.2" ry="1.9" transform="rotate(-18 26 11)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="31" cy="7.5" rx="3.8" ry="1.7" transform="rotate(-38 31 7.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="31" cy="14.5" rx="3.8" ry="1.7" transform="rotate(38 31 14.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="54" cy="11" rx="4.2" ry="1.9" transform="rotate(18 54 11)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="49" cy="7.5" rx="3.8" ry="1.7" transform="rotate(38 49 7.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="49" cy="14.5" rx="3.8" ry="1.7" transform="rotate(-38 49 14.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="40" cy="11" rx="2.6" ry="6.2" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.16" />
+              <circle cx="40" cy="11" r="1.5" fill="#8f5f58" />
+            </svg>
+
+            <h2 class="couple-name couple-name--secondary rv-blur" style="--rv: 4">
+              Nosirova Marjona
+            </h2>
+
+            <p class="couple-quote rv-rise" style="--rv: 5">
+              Muhabbat — birga parvarish qilinadigan bog'
+            </p>
+
+            <svg class="foil-divider rv-fade" style="--rv: 6" width="110" height="8" viewBox="0 0 110 8" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="foilGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="3.5" width="110" height="1" fill="#8f5f58" opacity="0.55" />
+              <rect class="foil-shimmer" x="0" y="2.5" width="36" height="3" fill="url(#foilGrad)" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- SECTION 3: POLAROID PHOTO GALLERY (USER'S 3 PHOTOS) -->
+        <section class="inv-section inv-section--bg" data-inv-section="3">
+          <div class="section-inner">
+            <p class="eyebrow gallery-label rv-rise" style="--rv: 0">SURATLAR</p>
+
+            <button
+              type="button"
+              class="polaroid-stack rv-fade"
+              style="--rv: 1"
+              id="polaroid-stack"
+              aria-label="Keyingi rasm"
+            >
+              <!-- Cards rendered by script.js -->
+            </button>
+
+            <div class="gallery-dots rv-fade" style="--rv: 2" id="gallery-dots" role="tablist" aria-label="Suratlar"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: WEDDING DATE & CALENDAR -->
+        <section class="inv-section inv-section--bg" data-inv-section="4">
+          <div class="section-inner">
+            <img
+              class="rings-img rv-fade"
+              style="--rv: 0"
+              src="https://taklifet.uz/templates/garden/rings.webp"
+              alt=""
+              referrerpolicy="no-referrer"
+            />
+
+            <p class="eyebrow rv-rise" style="--rv: 1">TO'Y SANASI</p>
+            <p class="date-subtitle rv-rise" style="--rv: 2">23-dekabr, Chorshanba</p>
+
+            <div class="calendar-card rv-rise" style="--rv: 3">
+              <div class="calendar-header">Dekabr 2026</div>
+              <div class="calendar-weekdays">
+                <span class="calendar-weekday">Du</span>
+                <span class="calendar-weekday">Se</span>
+                <span class="calendar-weekday">Ch</span>
+                <span class="calendar-weekday">Pa</span>
+                <span class="calendar-weekday">Ju</span>
+                <span class="calendar-weekday">Sh</span>
+                <span class="calendar-weekday">Ya</span>
+              </div>
+              <div class="calendar-days" id="calendar-days"></div>
+            </div>
+
+            <div class="time-row rv-rise" style="--rv: 4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <span class="time-row__clock">18:00</span>
+              <span class="time-row__label">— Boshlanish vaqti</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: COUNTDOWN -->
+        <section class="inv-section inv-section--surface" data-inv-section="5">
+          <div class="section-inner">
+            <img
+              class="watch-img rv-fade"
+              style="--rv: 0"
+              src="https://taklifet.uz/templates/garden/watch.webp"
+              alt=""
+              referrerpolicy="no-referrer"
+            />
+
+            <h2 class="countdown-title rv-blur" style="--rv: 1">To'yga qadar</h2>
+            <p class="countdown-sub rv-rise" style="--rv: 2">
+              Sizni ko'rishni sabrsizlik bilan kutamiz
+            </p>
+
+            <div class="countdown-grid rv-rise" style="--rv: 3" data-testid="countdown-digits">
+              <div class="countdown-card">
+                <span class="countdown-digit" id="cd-days">00</span>
+                <span class="countdown-label">KUN</span>
+              </div>
+              <div class="countdown-card">
+                <span class="countdown-digit" id="cd-hours">00</span>
+                <span class="countdown-label">SOAT</span>
+              </div>
+              <div class="countdown-card">
+                <span class="countdown-digit" id="cd-minutes">00</span>
+                <span class="countdown-label">DAQIQA</span>
+              </div>
+              <div class="countdown-card">
+                <span class="countdown-digit" id="cd-seconds">00</span>
+                <span class="countdown-label">SONIYA</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: VENUE & MAP -->
+        <section class="inv-section inv-section--bg" data-inv-section="6">
+          <div class="section-inner">
+            <img
+              class="lantern-img rv-fade"
+              style="--rv: 0"
+              src="https://taklifet.uz/templates/garden/lantern.webp"
+              alt=""
+              referrerpolicy="no-referrer"
+            />
+
+            <p class="eyebrow venue-eyebrow rv-rise" style="--rv: 1">TANTANALI MAROSIM</p>
+
+            <div class="venue-photo-wrap rv-fade" style="--rv: 2">
+              <div class="venue-photo-ring" aria-hidden="true"></div>
+              <div class="venue-photo-box">
+                <img
+                  class="venue-photo kb"
+                  src="https://assets.taklifet.uz/image/wedding-avenue.jpg"
+                  alt="DEMIR Wedding Hall"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            <p class="venue-address rv-blur" style="--rv: 3">
+              “DEMIR Wedding Hall”<br />
+              Jizzax shahri<br />
+              Rashidov ko'chasi
+            </p>
+
+            <a
+              class="map-btn rv-rise"
+              style="--rv: 4"
+              href="https://maps.app.goo.gl/1VmTS5RvyGPrBqQw5"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>XARITADA KO'RISH</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- SECTION 7: CLOSING WISHES -->
+        <section class="inv-section inv-section--surface" data-inv-section="7">
+          <div class="section-inner wishes-inner">
+            <img
+              class="swans-img rv-fade"
+              style="--rv: 0"
+              src="https://taklifet.uz/templates/garden/swans.webp"
+              alt=""
+              referrerpolicy="no-referrer"
+            />
+
+            <p class="eyebrow wishes-eyebrow rv-rise" style="--rv: 1">SAMIMIY TILAK</p>
+            <p class="wishes-from rv-rise" style="--rv: 2">Hurmat bilan:</p>
+            <h2 class="wishes-family rv-blur" style="--rv: 3">Gaybullayevlar va Nosirovlar</h2>
+
+            <svg class="wishes-divider rv-line" style="--rv: 4" width="72" height="22" viewBox="0 0 80 22" fill="none" aria-hidden="true">
+              <line x1="2" y1="11" x2="18" y2="11" stroke="#8f5f58" stroke-width="0.9" stroke-opacity="0.65" />
+              <line x1="62" y1="11" x2="78" y2="11" stroke="#8f5f58" stroke-width="0.9" stroke-opacity="0.65" />
+              <ellipse cx="26" cy="11" rx="4.2" ry="1.9" transform="rotate(-18 26 11)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="31" cy="7.5" rx="3.8" ry="1.7" transform="rotate(-38 31 7.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="31" cy="14.5" rx="3.8" ry="1.7" transform="rotate(38 31 14.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="54" cy="11" rx="4.2" ry="1.9" transform="rotate(18 54 11)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="49" cy="7.5" rx="3.8" ry="1.7" transform="rotate(38 49 7.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="49" cy="14.5" rx="3.8" ry="1.7" transform="rotate(-38 49 14.5)" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.18" />
+              <ellipse cx="40" cy="11" rx="2.6" ry="6.2" stroke="#7d8a5c" stroke-width="0.9" fill="#7d8a5c" fill-opacity="0.16" />
+              <circle cx="40" cy="11" r="1.5" fill="#8f5f58" />
+            </svg>
+
+            <p class="wishes-body rv-rise" style="--rv: 5">
+              Hayotimizning eng go'zal kunini siz bilan birga nishonlashni chin dildan istaymiz.
+            </p>
+            <p class="wishes-signoff rv-rise" style="--rv: 6">
+              Kelishingiz bizga ulkan quvonch bag'ishlaydi
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
